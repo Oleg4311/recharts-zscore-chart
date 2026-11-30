@@ -42,8 +42,8 @@ npm test
 
 ## Что добавлено позже
 
-В 2026 году с помощью Claude Code: расчёт вынесен в `lib/zscore.ts` и покрыт тестами, постоянный ряд даёт `z = 0` вместо `NaN`, точкам графика добавлены React-ключи, настроен CI, написано это описание. Исходное состояние отмечено тегом `original`.
+В 2026 году: расчёт вынесен в `lib/zscore.ts` и покрыт тестами, постоянный ряд даёт `z = 0` вместо `NaN`, точкам графика добавлены React-ключи, настроен CI, написано это описание. Исходное состояние отмечено тегом `original`.
 
 ## English
 
-A Next.js + Recharts line chart (May 2025) that highlights points whose absolute z-score exceeds 1, using hard-coded sample data. Run `npm ci && npm run dev`; test with `npm test`. Dependencies are outdated and have known vulnerabilities, and the GitHub Pages copy did not render in November 2026; use the Vercel demo. Tests, CI and this README were added in 2026 with Claude Code; the original state is tagged `original`.
+A Next.js + Recharts line chart (May 2025) that highlights points whose absolute z-score exceeds 1, using hard-coded sample data. Run `npm ci && npm run dev`; test with `npm test`. Dependencies are outdated and have known vulnerabilities, and the GitHub Pages copy did not render in November 2026; use the Vercel demo. Tests, CI and this README were added in 2026; the original state is tagged `original`.
