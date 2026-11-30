@@ -12,6 +12,7 @@ import {
   ResponsiveContainer,
   DotProps,
 } from 'recharts'
+import { addZScore, isOutlier } from '../lib/zscore'
 import styles from './styles/ZScoreLineChart.module.css'
 
 type DataPoint = {
@@ -32,26 +33,7 @@ const rawData: DataPoint[] = [
   { name: 'Page G', pv: 4300, uv: 3490 },
 ]
 
-function mean(arr: number[]) {
-  return arr.reduce((a, b) => a + b, 0) / arr.length
-}
-
-function stdDev(arr: number[]) {
-  const m = mean(arr)
-  return Math.sqrt(arr.reduce((acc, v) => acc + Math.pow(v - m, 2), 0) / arr.length)
-}
-
-function addZScore(data: DataPoint[], key: 'pv' | 'uv'): DataPoint[] {
-  const values = data.map((d) => d[key])
-  const m = mean(values)
-  const sd = stdDev(values)
-  return data.map((d) => ({
-    ...d,
-    [`${key}Z`]: (d[key] - m) / sd,
-  }))
-}
-
-const processedData = addZScore(addZScore(rawData, 'pv'), 'uv')
+const processedData: DataPoint[] = addZScore(addZScore(rawData, 'pv'), 'uv')
 
 interface DotPropsWithPayload extends DotProps {
   payload: DataPoint
@@ -62,19 +44,20 @@ const renderCustomDot = (zKey: 'pvZ' | 'uvZ', color: string) => (props: DotProps
   const z = payload[zKey]
 
   if (cx == null || cy == null) {
-    return <circle cx={0} cy={0} r={0} fill="transparent" style={{ display: 'none' }} />
+    return <circle key={`${zKey}-${payload.name}`} cx={0} cy={0} r={0} fill="transparent" style={{ display: 'none' }} />
   }
 
-  const isOutlier = Math.abs(z ?? 0) > 1
+  const outlier = isOutlier(z)
 
   return (
     <circle
+      key={`${zKey}-${payload.name}`}
       cx={cx}
       cy={cy}
-      r={isOutlier ? 8 : 3}
-      fill={isOutlier ? 'white' : color}
-      stroke={isOutlier ? 'red' : 'none'}
-      strokeWidth={isOutlier ? 2 : 0}
+      r={outlier ? 8 : 3}
+      fill={outlier ? 'white' : color}
+      stroke={outlier ? 'red' : 'none'}
+      strokeWidth={outlier ? 2 : 0}
     />
   )
 }
